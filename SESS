@@ -1,0 +1,95 @@
+# Smart Event & Space Scheduler (SESS)
+
+events = []
+
+# Function to check conflict
+def check_conflict(new_event):
+    for event in events:
+        if event["date"] == new_event["date"] and event["room"] == new_event["room"]:
+            if (new_event["start"] < event["end"]) and (new_event["end"] > event["start"]):
+                return True
+    return False
+
+# Add Event
+def add_event():
+    name = input("Enter Event Name: ")
+    date = input("Enter Date (YYYY-MM-DD): ")
+    start = input("Enter Start Time: ")
+    end = input("Enter End Time: ")
+    room = input("Enter Room: ")
+
+    event = {
+        "name": name,
+        "date": date,
+        "start": start,
+        "end": end,
+        "room": room
+    }
+
+    if check_conflict(event):
+        print("❌ Conflict detected! Event not added.")
+    else:
+        events.append(event)
+        print("✅ Event added successfully!")
+
+# View Events
+def view_events():
+    if not events:
+        print("No events found.")
+    else:
+        print("\nAll Events:")
+        for e in events:
+            print(e)
+
+# Search Event
+def search_event():
+    keyword = input("Enter event name to search: ").lower()
+    found = False
+
+    for e in events:
+        if keyword in e["name"].lower():
+            print(e)
+            found = True
+
+    if not found:
+        print("No matching events found.")
+
+# Delete Event
+def delete_event():
+    name = input("Enter event name to delete: ").lower()
+    found = False
+
+    for event in events:
+        if event["name"].lower() == name:
+            events.remove(event)
+            print("🗑️ Event deleted successfully!")
+            found = True
+            break
+
+    if not found:
+        print("❌ Event not found.")
+
+# Main Menu
+while True:
+    print("\n--- SESS MENU ---")
+    print("1. Add Event")
+    print("2. View Events")
+    print("3. Search Event")
+    print("4. Delete Event")
+    print("5. Exit")
+
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+        add_event()
+    elif choice == "2":
+        view_events()
+    elif choice == "3":
+        search_event()
+    elif choice == "4":
+        delete_event()
+    elif choice == "5":
+        print("Exiting...")
+        break
+    else:
+        print("Invalid choice!")
